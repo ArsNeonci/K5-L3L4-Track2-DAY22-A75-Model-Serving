@@ -8,7 +8,7 @@
 | Vai | Người | Máy (chip · RAM · GPU · OS) | Engine + phiên bản | Model dùng |
 |---|---|---|---|---|
 | **A · Bench** | A | Ryzen 7 5800H · 15,4 GB · RTX 3050 Laptop 4 GB (backend Vulkan) · Windows 11 | llama.cpp b13043 (winget, Vulkan) | Qwen3-8B Q4_K_M + Q8_0 |
-| **B · Prompt + Review** | _(tên)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| **B · Prompt + Review** | Cấn Xuân Nghĩa (MSSV 2A202603805) | _(điền)_ | _(điền)_ | _(điền)_ |
 | **C · KV + Report owner** | _(tên)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 
 **Quyết định model (chốt tối hôm trước):** **Qwen3-8B** — 1 lượt prompt 3k token không cache trên máy A (8B Q4_K_M) = 10,1 s (< 60 s nên không cần hạ xuống 1.7B)
