@@ -72,9 +72,14 @@ B chậm hơn A **17,1 lần** với `reuse 0` và **17,7 lần** với `reuse 2
 
 Ngưỡng (đã ghi trong `submission/gate.json` trước khi đo): mean KLD ≤ 0,05; trùng token đầu ≥ 90 %; tụt điểm tiếng Việt ≤ 5 điểm % so với bản lớn nhất. Lý do: chỉ chọn bản quant có phân phối token gần bản BF16 và mất tối đa một câu đúng trên bộ 30 tác vụ tiếng Việt.
 
-[điền: bảng kích thước, tg t/s ± độ lệch, pp t/s, mean KLD, same-top %, điểm tiếng Việt, qua/trượt gate. Quant tăng tốc pha nào, không tăng tốc pha nào?]
+Hai bản GGUF đã được kiểm SHA-256 trên máy B. Q4_K_M chiếm 4,68 GiB, ít hơn Q8_0 khoảng 3,43 GiB (42,3%) dung lượng trên đĩa. So sánh tốc độ cần dùng cùng máy và cấu hình chạy. `pp512` đo tốc độ xử lý prompt 512 token, còn `tg128` đo tốc độ sinh 128 token.
 
-![Quant ladder](../results/quant.svg)
+| Bản quant | Kích thước (GiB) | pp512 (token/s, trung bình ± SD) | tg128 (token/s, trung bình ± SD) | Mean KLD so với BF16 | Trùng token đầu (%) | Điểm tiếng Việt | Gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Qwen3-8B-Q4_K_M | 4,68 | — | — | — | — | — | Chưa xác định |
+| Qwen3-8B-Q8_0 | 8,11 | — | — | — | — | — | Chưa xác định |
+
+Trạng thái hiện tại là chờ `results/quant.json` và biểu đồ từ máy A. Khi có kết quả, đối chiếu `pp512` và `tg128` để xác định pha nào thay đổi tốc độ, rồi kiểm tra từng bản theo cả ba ngưỡng gate đã đăng ký.
 
 ## 4 · Knee
 
