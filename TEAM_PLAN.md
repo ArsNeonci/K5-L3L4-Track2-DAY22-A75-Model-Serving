@@ -88,11 +88,11 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
 |---|---|---|---|
 | P0 chuẩn bị (+ model dự phòng) | DONE | 17:07 | 41 test qua · smoke Qwen3-0.6B đủ 4 bước · Qwen3-8B Q4_K_M và Q8_0 đã kiểm SHA-256 |
-| T2 prompt order | TODO | | TTFT trung vị A / B / B·256: … ms |
-| Mục 2 REPORT | TODO | | |
-| Mục 3 REPORT (chờ T3) | TODO | | |
-| Giới hạn | TODO | | |
-| R1 review chéo số | TODO | | |
+| T2 prompt order | DONE | 19:56 | Qwen3-8B · 20 lượt/biến thể · TTFT A / B / B·256: 293 / 5003 / 5188 ms · có trim demo |
+| Mục 2 REPORT | DONE | 19:56 | Đối chiếu TTFT, `prompt_n`, `cache_n` và dự đoán trước đo |
+| Mục 3 REPORT (chờ T3) | BLOCKED (chờ A) | | Cần `results/quant.json` chính thức |
+| Giới hạn | DONE | 19:56 | Phạm vi phép đo prompt, khác biệt máy và bộ câu hỏi tiếng Việt |
+| R1 review chéo số | BLOCKED (chờ A) | 22:53 | Đã đối chiếu Mục 1 và 2 với JSON. Cần `quant.json` và `sweep.json`. Mốc P1 trong REPORT cần làm rõ vì `kv.json` ghi 17:28, trước commit đăng ký 19:41. |
 
 ### C · KV + Report owner
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
