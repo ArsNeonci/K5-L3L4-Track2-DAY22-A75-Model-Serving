@@ -87,7 +87,7 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 ### B · Prompt + Review
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
 |---|---|---|---|
-| P0 chuẩn bị (+ model dự phòng) | TODO | | |
+| P0 chuẩn bị (+ model dự phòng) | DONE | 17:07 | 41 test qua · smoke Qwen3-0.6B đủ 4 bước · Qwen3-8B Q4_K_M và Q8_0 đã kiểm SHA-256 |
 | T2 prompt order | TODO | | TTFT trung vị A / B / B·256: … ms |
 | Mục 2 REPORT | TODO | | |
 | Mục 3 REPORT (chờ T3) | TODO | | |

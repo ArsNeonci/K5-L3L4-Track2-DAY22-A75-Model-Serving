@@ -1,5 +1,7 @@
 models/
 *.gguf
+*.gguf.part
+*.gguf.pieces/
 *.kld
 results/logs/
 results/*.kld
