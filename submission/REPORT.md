@@ -1,7 +1,7 @@
 # LAB 22 · Báo cáo: engine + quant nào cho Trợ lý Vận hành trên máy của chúng tôi?
 
 Nhóm: 3 người (A · bench, B · prompt + review, C · KV + report) · Engine + phiên bản: llama.cpp (llama-server, llama-bench, llama-perplexity); build ghi theo từng máy bên dưới
-Model: Qwen3-8B (Q4_K_M và Q8_0; base KLD tự tính từ Qwen3-8B BF16 (8 chunk × 512 token, `llama-perplexity` b13043, máy A)) · Ngày đo: 08/12/2026
+Model: Qwen3-8B (Q4_K_M và Q8_0; base KLD tự tính từ Qwen3-8B BF16 (8 chunk × 512 token, `llama-perplexity` b13043, máy A)) · Ngày đo: 08–09/12/2026
 
 | Phần                               | Người                              | Máy                                                                                           | Build llama.cpp |
 |------------------------------------|------------------------------------|-----------------------------------------------------------------------------------------------|-----------------|
@@ -17,18 +17,21 @@ Ba máy khác nhau: số của mỗi mục chỉ so sánh được trong cùng m
 - **Ngưỡng gate** (`submission/gate.json`): mean KLD ≤ 0,05 · trùng token đầu ≥ 90 % · tụt điểm tiếng Việt ≤ 5 điểm % so với bản lớn nhất.
 - **Dự đoán Mục 2:** B (giờ ở đầu prompt) chậm hơn A khoảng 20–30 lần vì phải tính lại gần cả 3.000 token (`cache_n` ≈ 14 so với ≈ 2.990 ở A); `--cache-reuse 256` **không** cứu được B, vì một token giờ đã đổi chặn mọi khớp phía sau.
 - **Dự đoán Mục 3:** Q4_K_M nhanh hơn Q8_0 ở decode (tg) khoảng 1,4–1,7 lần, prefill (pp) gần như không đổi. Q8_0 qua gate. Q4_K_M có thể sát ngưỡng top-1 90 %; chưa biết có qua không.
+- **Mốc thời gian.** Phần đăng ký này được commit lúc 19:41 ngày 08/12, trước các lần đo T2 (19:56), T3 (23:45) và T4 (Colab, sau 00:00 ngày 09/12). Riêng `results/kv.json` (Mục 1) đo lúc 17:28, trước commit đăng ký; Mục 1 chỉ là công thức và đối chiếu bộ nhớ, không có ngưỡng hay dự đoán nào bị ảnh hưởng.
 - **Dự đoán Mục 4:** máy A chỉ có 4 GB VRAM nên 8B chạy lai CPU + GPU, sức tính đã gần hết ở `-np 2`; `-np 2` cho knee cao nhất, `-np 4` không hơn `-np 2` mà ITL cao hơn.
 
 ## Khuyến nghị
 
-[điền 2–3 câu: dùng engine nào, bản quant nào, mấy slot (-np); throughput hoặc goodput tại knee dưới SLO; bản đó qua gate hay không.]
+Dùng **llama.cpp (llama-server) với Qwen3-8B-Q8_0, `-np 4`, và bố cục prompt A** (khối system + 18 tool cố định ở đầu, giờ và câu hỏi ở cuối). Trên Colab L4 (SLO TTFT p95 ≤ 2 s, ITL ≤ 100 ms), knee của `-np 4` là **1,307 req/s** (`-np 1`: 0,436, `-np 2`: 0,872), goodput cao nhất 1,040 req/s, ITL p50 ≤ 69 ms. Q8_0 qua gate (KLD 0,0078; top-1 92,01 %; 19/30 câu tiếng Việt); Q4_K_M decode nhanh hơn 1,84 lần nhưng **trượt** cả cửa 1 lẫn cửa 3 nên không ship.
+
+**Hai nhóm số đo ở hai máy khác nhau.** Gate và tốc độ quant đo trên laptop A (RTX 3050 4 GB, Q8_0 chỉ 3,0 token/s khi offload 12 lớp); knee đo trên Colab L4. Knee 1,307 req/s không áp dụng cho laptop A: trên laptop như A, Q8_0 sẽ vỡ SLO ở tải thấp hơn nhiều và nên đo lại trước khi ship. Phần chất lượng (gate) không phụ thuộc máy; phần knee thì có.
 
 | | Giá trị | Lấy từ |
 |---|---|---|
-| Bản quant khuyến nghị | [điền tên file] | `results/quant.json` |
-| Số slot (-np) | [điền] | `results/sweep.json` |
-| Knee dưới SLO (req/s) | [điền] | `results/sweep.json` |
-| SLO đã ghi trước khi đo | TTFT p95 ≤ [điền] s · ITL ≤ [điền] ms | |
+| Bản quant khuyến nghị | Qwen3-8B-Q8_0 (qua gate) | `results/quant.json` |
+| Số slot (-np) | 4 | `results/sweep.json` |
+| Knee dưới SLO (req/s) | 1.307 (đo trên Colab L4) | `results/sweep.json` |
+| SLO đã ghi trước khi đo | TTFT p95 ≤ 2 s · ITL ≤ 100 ms | |
 
 ## 1 · KV calculator
 
@@ -125,3 +128,10 @@ Knee chỉ đọc được trên lưới rate tự chọn (bước 0,22–0,44 r
 - Task 2 đo một slot đã làm nóng, với prompt khoảng 3.000 token có phần hệ thống và 18 tool schema cố định. TTFT có thể thay đổi khi chạy nhiều slot, khi cache còn lạnh hoặc khi các request chia sẻ ít token đầu hơn.
 - Task 2 giới hạn đầu ra ở 8 token và dùng TTFT để so độ trễ. Bài đo không cho biết cách sắp xếp prompt ảnh hưởng thế nào đến chất lượng câu trả lời hoặc thời gian hoàn tất một câu trả lời dài.
 - Các phép đo chạy trên phần cứng và build khác nhau. So sánh biến thể trên cùng máy trong từng thí nghiệm. Điểm tiếng Việt dùng 30 tác vụ LogiX tổng hợp và phụ thuộc vào độ bao phủ của bộ câu hỏi này.
+- Mục 3 và Mục 4 đo trên hai máy khác nhau (laptop A và Colab L4). Gate và tốc độ quant không so được với knee; khuyến nghị `-np 4` chưa được kiểm trên laptop.
+- Mục 3 chạy với `-ngl 12` trên RTX 3050 4 GB, nên tg/pp bị CPU kéo xuống; pp của Q8_0 nhiễu lớn (SD 37,3 token/s trên 5 lần lặp), vì vậy chênh pp giữa hai bản chỉ nên đọc là gần đúng. Cửa 2 (context dài) không đo.
+- Điểm tiếng Việt chỉ có 30 câu và so với Q8_0 chứ không phải BF16; một câu lệch bằng 3,33 điểm %, nên ngưỡng "tụt ≤ 5 điểm" thực chất cho phép lệch một câu. KLD dùng 8 chunk × 512 token trên văn bản LogiX tự sinh, base tự tính (xuống dòng CRLF trên Windows).
+- Mục 4: mỗi mức 20 request, p95 của 20 giá trị là giá trị thứ 19; lưới rate thưa (bước 0,22–0,44 req/s) nên knee thật có thể cao hơn giá trị báo cáo tối đa một bước lưới; một lần chạy, một seed, `-np 8` và `--prefix unique` không đo.
+- Mục 2 đo trên Q4_K_M còn khuyến nghị là Q8_0. Cơ chế (tính lại prompt khi một token đầu đổi) không phụ thuộc lượng tử hoá nên kết luận về bố cục A so với B nhiều khả năng đúng với Q8_0, nhưng chưa đo.
+- Văn bản KLD trên máy A có xuống dòng CRLF còn bản GitHub là LF: base và các bản quant ở Mục 3 dùng cùng file CRLF nên nhất quán nội bộ, nhưng không dùng lẫn với base tính từ bản LF.
+- Ba máy chạy hai build llama.cpp khác nhau (b12977 cho B, C; b13043 cho A và Colab); chỉ so số trong cùng một mục.

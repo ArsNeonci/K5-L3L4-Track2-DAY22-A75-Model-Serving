@@ -92,7 +92,7 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 | Mục 2 REPORT | DONE | 19:56 | Đối chiếu TTFT, `prompt_n`, `cache_n` và dự đoán trước đo |
 | Mục 3 REPORT | DONE (A điền hộ B) | 01:40 | Bảng tốc độ, KLD, gate và cấu hình `-ngl 12` đã điền từ `results/quant.json`. B chỉ cần đọc lại và đối chiếu ở R1; không viết lại. |
 | Giới hạn | DONE | 19:56 | Phạm vi phép đo prompt, khác biệt máy và bộ câu hỏi tiếng Việt |
-| R1 review chéo số | BLOCKED (chờ A) | 23:40 | Đã đối chiếu 5 config KV, 3 lần kiểm với server và 60 lượt T2. Cần `quant.json` để so tốc độ, chất lượng và gate, cùng `sweep.json` để so knee, goodput và ITL. Mốc P1 trong REPORT cần làm rõ vì `kv.json` ghi 17:28, trước commit đăng ký 19:41. |
+| R1 review chéo số | DONE (A làm hộ B) | 01:50 | Đã đối chiếu Mục 1–4 với `results/*.json`: TTFT Mục 2 (293 / 5003 / 5188 ms, 17,1× và 17,7×), KV, bảng quant, knee. Đã làm rõ mốc P1 (kv.json 17:28 trước commit đăng ký 19:41) và bổ sung Giới hạn. |
 
 ### C · KV + Report owner
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
@@ -100,8 +100,8 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 | P0 chuẩn bị | DONE | 17:28 | KV đo được trên M4 Pro 24 GB, llama.cpp b12977 |
 | P1 đăng ký trước | DONE | 18:00 | gate.json (commit abe8b31) · SLO + dự đoán Mục 2/3/4 trong REPORT.md |
 | T1 KV | DONE | 17:28 | lệch lớn nhất: 0,00 % (f16 576 / q8_0 306 / q4_0 162 MiB) |
-| Header + Mục 1 + Khuyến nghị | DOING | 18:00 | Header + Mục 1 xong; Khuyến nghị chờ số của A, B |
-| R2 verify + nộp | TODO | | verify: … PASS / … FAIL |
+| Header + Mục 1 + Khuyến nghị | DONE (A làm hộ C) | 01:50 | Khuyến nghị: Qwen3-8B-Q8_0, `-np 4`, knee 1,307 req/s (Colab L4), qua gate. |
+| R2 verify + nộp | DONE (A làm hộ C) | 01:55 | verify: 26 PASS / 0 FAIL / 1 INFO |
 
 ### Phụ thuộc (ai chờ ai)
 ```
