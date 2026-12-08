@@ -72,14 +72,18 @@ B chậm hơn A **17,1 lần** với `reuse 0` và **17,7 lần** với `reuse 2
 
 Ngưỡng (đã ghi trong `submission/gate.json` trước khi đo): mean KLD ≤ 0,05; trùng token đầu ≥ 90 %; tụt điểm tiếng Việt ≤ 5 điểm % so với bản lớn nhất. Lý do: chỉ chọn bản quant có phân phối token gần bản BF16 và mất tối đa một câu đúng trên bộ 30 tác vụ tiếng Việt.
 
-Hai bản GGUF đã được kiểm SHA-256 trên máy B. Q4_K_M chiếm 4,68 GiB, ít hơn Q8_0 khoảng 3,43 GiB (42,3%) dung lượng trên đĩa. So sánh tốc độ cần dùng cùng máy và cấu hình chạy. `pp512` đo tốc độ xử lý prompt 512 token, còn `tg128` đo tốc độ sinh 128 token.
+Máy A chạy llama.cpp b13043 với Vulkan và 12 layer trên GPU (`-ngl 12`). `llama-bench` chạy 5 lần cho mỗi bản. `pp512` đo tốc độ xử lý prompt 512 token, còn `tg128` đo tốc độ sinh 128 token. Mean KLD và tỷ lệ trùng token đầu được đối chiếu với logits BF16 tính trên máy A, dùng 8 đoạn × 512 token. Điểm tiếng Việt lấy từ 30 tác vụ LogiX.
 
 | Bản quant | Kích thước (GiB) | pp512 (token/s, trung bình ± SD) | tg128 (token/s, trung bình ± SD) | Mean KLD so với BF16 | Trùng token đầu (%) | Điểm tiếng Việt | Gate |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Qwen3-8B-Q4_K_M | 4,68 | — | — | — | — | — | Chưa xác định |
-| Qwen3-8B-Q8_0 | 8,11 | — | — | — | — | — | Chưa xác định |
+| Qwen3-8B-Q4_K_M | 4,68 | 315,7 ± 8,3 | 5,5 ± 0,4 | 0,0608 | 83,92 | 17/30 (56,67%) | Trượt |
+| Qwen3-8B-Q8_0 | 8,11 | 252,2 ± 37,3 | 3,0 ± 0,3 | 0,0078 | 92,01 | 19/30 (63,33%) | Qua |
 
-Trạng thái hiện tại là chờ `results/quant.json` và biểu đồ từ máy A. Khi có kết quả, đối chiếu `pp512` và `tg128` để xác định pha nào thay đổi tốc độ, rồi kiểm tra từng bản theo cả ba ngưỡng gate đã đăng ký.
+Q4_K_M dùng ít hơn 42,3% dung lượng đĩa. Trên máy A, decode nhanh gấp khoảng **1,84 lần**, cao hơn dự đoán 1,4–1,7 lần. Prefill trung bình cũng nhanh hơn khoảng **25%**, khác với dự đoán gần như không đổi. Độ lệch chuẩn prefill của Q8_0 là 37,3 token/s qua 5 lần lặp.
+
+**Chọn Q8_0 cho lần đo sweep.** Q4_K_M vượt ngưỡng mean KLD, dưới ngưỡng trùng token đầu và trả lời đúng ít hơn Q8_0 hai câu, tương ứng giảm 6,67 điểm phần trăm. Q8_0 đạt cả ba ngưỡng và là bản tham chiếu của bài tiếng Việt. Bài kiểm tra ngữ cảnh dài chưa được thực hiện.
+
+![Quant ladder](../results/quant.svg)
 
 ## 4 · Knee
 
