@@ -92,7 +92,7 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 | Mục 2 REPORT | DONE | 19:56 | Đối chiếu TTFT, `prompt_n`, `cache_n` và dự đoán trước đo |
 | Mục 3 REPORT (chờ T3) | BLOCKED (chờ A) | | Cần `results/quant.json` chính thức |
 | Giới hạn | DONE | 19:56 | Phạm vi phép đo prompt, khác biệt máy và bộ câu hỏi tiếng Việt |
-| R1 review chéo số | DOING | 19:56 | Đã so Mục 1 và Mục 2 với JSON; chờ số đo quant và sweep của A |
+| R1 review chéo số | BLOCKED (chờ A) | 22:53 | Đã đối chiếu Mục 1 và 2 với JSON. Cần `quant.json` và `sweep.json`. Mốc P1 trong REPORT cần làm rõ vì `kv.json` ghi 17:28, trước commit đăng ký 19:41. |
 
 ### C · KV + Report owner
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
