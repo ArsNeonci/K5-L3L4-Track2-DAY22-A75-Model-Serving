@@ -3,11 +3,11 @@
 Nhóm: 3 người (A · bench, B · prompt + review, C · KV + report) · Engine + phiên bản: llama.cpp (llama-server, llama-bench, llama-perplexity); build ghi theo từng máy bên dưới
 Model: Qwen3-8B (Q4_K_M và Q8_0; base KLD BF16 do GV phát) · Ngày đo: 08/12/2026
 
-| Phần | Người | Máy | Build llama.cpp |
-|---|---|---|---|
-| Mục 1 · KV | Lê Đức Trúc Lâm | Apple M4 Pro, 24 GB, macOS (Darwin arm64) | b12977 |
-| Mục 2 · Thứ tự prompt | Cấn Xuân Nghĩa (MSSV 2A202603805) | Windows (build 26300), Intel Core i5-12450HX, 16 GB RAM, RTX 3050 Laptop 6 GB, backend Vulkan | b12977 |
-| Mục 3 · Quant + gate, Mục 4 · Knee | Chu Quang Linh | AMD Ryzen 7 5800H, 15,4 GB RAM, RTX 3050 Laptop 4 GB, Windows 11, backend Vulkan | b13043 |
+| Phần                               | Người                              | Máy                                                                                           | Build llama.cpp |
+|------------------------------------|------------------------------------|-----------------------------------------------------------------------------------------------|-----------------|
+| Mục 1 · KV                         | Lê Đức Trúc Lâm (MSSV 2A202603787) | Apple M4 Pro, 24 GB, macOS 27 Golden Gate (Darwin arm64)                                      | b12977          |
+| Mục 2 · Thứ tự prompt              | Cấn Xuân Nghĩa (MSSV 2A202603805)  | Windows (build 26300), Intel Core i5-12450HX, 16 GB RAM, RTX 3050 Laptop 6 GB, backend Vulkan | b12977          |
+| Mục 3 · Quant + gate, Mục 4 · Knee | Chu Quang Linh (MSSV 2A202603809)  | AMD Ryzen 7 5800H, 15,4 GB RAM, RTX 3050 Laptop 4 GB, Windows 11, backend Vulkan              | b13043          |
 
 Ba máy khác nhau: số của mỗi mục chỉ so sánh được trong cùng mục (cùng máy), không so chéo giữa các mục.
 
