@@ -97,10 +97,10 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 ### C · KV + Report owner
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
 |---|---|---|---|
-| P0 chuẩn bị | TODO | | |
-| P1 đăng ký trước | TODO | | commit: … |
-| T1 KV | TODO | | lệch lớn nhất: … % |
-| Header + Mục 1 + Khuyến nghị | TODO | | |
+| P0 chuẩn bị | DONE | 17:28 | KV đo được trên M4 Pro 24 GB, llama.cpp b12977 |
+| P1 đăng ký trước | DONE | 18:00 | gate.json (commit abe8b31) · SLO + dự đoán Mục 2/3/4 trong REPORT.md |
+| T1 KV | DONE | 17:28 | lệch lớn nhất: 0,00 % (f16 576 / q8_0 306 / q4_0 162 MiB) |
+| Header + Mục 1 + Khuyến nghị | DOING | 18:00 | Header + Mục 1 xong; Khuyến nghị chờ số của A, B |
 | R2 verify + nộp | TODO | | verify: … PASS / … FAIL |
 
 ### Phụ thuộc (ai chờ ai)
