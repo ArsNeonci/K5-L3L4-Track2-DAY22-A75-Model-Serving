@@ -25,6 +25,11 @@ def find(binary: str) -> str:
     return p
 
 
+def env_args() -> list[str]:
+    """Extra flags for every llama.cpp tool, from $N22_LLAMA_ARGS (e.g. "-ngl 12" on a laptop with a small GPU)."""
+    return os.environ.get("N22_LLAMA_ARGS", "").split()
+
+
 def version() -> str:
     try:
         out = subprocess.run([find("llama-server"), "--version"], capture_output=True, text=True, timeout=30)
@@ -49,7 +54,7 @@ def llama_server(model: str, port: int = 8792, ctx: int = 4096, parallel: int = 
     if healthy(url):
         raise SystemExit(f"Port {port} đang có server khác chạy. Tắt nó hoặc dùng --port khác.")
     argv = [find("llama-server"), "-m", model, "-c", str(ctx), "-np", str(parallel), "--port", str(port),
-            "--host", "127.0.0.1", "--no-webui"] + (["-v"] if verbose else []) + list(extra or [])
+            "--host", "127.0.0.1", "--no-webui"] + (["-v"] if verbose else []) + env_args() + list(extra or [])
     log = Path(log)
     log.parent.mkdir(parents=True, exist_ok=True)
     fh = open(log, "w", encoding="utf-8")
