@@ -81,8 +81,8 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 |---|---|---|---|
 | P0 chuẩn bị | DONE | 17:45 | 41 test qua · smoke 0.6B chạy đủ · Qwen3-8B Q4_K_M + Q8_0 đã kiểm SHA-256 · 1 lượt 3k token không cache (8B Q4_K_M) = 10,1 s · còn thiếu base `.kld` từ GV |
 | T3 quant + gate | DONE | 23:50 | bản qua gate: **Q8_0** (KLD 0,0078 · top-1 92,0 % · VN 19/30 · tg 3,0 ± 0,3 · pp 252) · Q4_K_M trượt (KLD 0,0608 · top-1 83,9 % · VN 17/30 · tg 5,5 ± 0,4 · pp 316) · base BF16 tự tính trên máy A · chạy `GGML_VK_VISIBLE_DEVICES=1`, `-ngl 12` · `results/quant.json` đã push |
-| T4 sweep | TODO | | knee theo -np: … |
-| Mục 4 REPORT | TODO | | |
+| T4 sweep | DONE | 01:15 | đo trên **Colab L4** (Gemini chạy, Q8_0, `-ngl 99`, b13043), không phải laptop A · knee -np 1 / 2 / 4 = 0,436 / 0,872 / 1,307 req/s · goodput max 0,469 / 0,816 / 1,040 · ITL p50 ≤ 69 ms · `results/sweep.json` đã push |
+| Mục 4 REPORT | DONE | 01:15 | Ghi rõ đo trên Colab, dự đoán -np 2 thắng đã sai (-np 4 thắng) |
 
 ### B · Prompt + Review
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |

@@ -83,7 +83,25 @@ Trạng thái hiện tại là chờ `results/quant.json` và biểu đồ từ 
 
 ## 4 · Knee
 
-[điền: p95 TTFT theo rate cho từng -np, knee của từng đường, đổi lại ITL thế nào khi thêm slot.]
+**Máy đo Mục 4: Google Colab, không phải laptop.** Laptop A (RTX 3050 4 GB) chỉ offload được 12 lớp và decode Q8_0 chỉ ~3 t/s, nên sweep ở đó quá chậm; nhóm chạy `steps/4_sweep.py` nguyên bản trên Colab: NVIDIA L4 (23 GB VRAM), Xeon 2,2 GHz, 53 GB RAM, Linux, llama.cpp b13043 (commit 6606b17, giống máy A), `-ngl 99`. Model **Qwen3-8B-Q8_0** (bản qua gate ở Mục 3; KLD và điểm tiếng Việt không phụ thuộc máy). Số của mục này **không so được** với tg/pp ở Mục 3 (máy khác).
+
+Open-loop Poisson, 20 request mỗi mức, cùng một chuỗi đến (seed 22) cho mọi mức, prefix chung đã nằm trong cache mọi slot (`cache_n` 2.986), 32 token ra (`ignore_eos`), SLO TTFT p95 ≤ 2 s · ITL ≤ 100 ms (ghi trước khi đo). Rate tự chọn = 0,5 … 3 × 0,872 req/s (0,872 = 1 / 1,15 s, thời gian một request chạy một mình ở `-np 1`).
+
+| -np | Knee dưới SLO (req/s) | p95 TTFT tại knee | Goodput lớn nhất (req/s) | ITL p50 lúc tải nhẹ | ITL p50 quanh knee |
+|---|---|---|---|---|---|
+| 1 | **0.436** | 1.83 s | 0.469 | 35 ms | 35 ms |
+| 2 | **0.872** | 1.58 s | 0.816 | 39 ms | 41 ms |
+| 4 | **1.307** | 1.44 s | 1.040 | 40 ms | 53 ms |
+
+Mức rate ngay trên knee đều vỡ SLO: `-np 1` ở 0,654 req/s cho p95 2,49 s; `-np 2` ở 1,089 req/s cho 2,12 s; `-np 4` ở 1,743 req/s cho 3,05 s (hàng chờ dài ra). Các mức có cảnh báo hàng chờ đang dài ra (`-np 2` ở 1,743; `-np 4` ở 1,743 và 2,179 req/s) không tính là knee.
+
+Giá của việc thêm slot (ITL) rất nhỏ trên L4: ITL p50 lúc tải nhẹ 35 → 39 → 40 ms, và ở mọi mức tải đã đo ITL p50 ≤ 69 ms, luôn dưới SLO 100 ms. Đổi lại knee tăng gần tuyến tính theo số slot (0,436 → 0,872 → 1,307 req/s, tức ×2 và ×3). Giá thật của slot ở đây là bộ nhớ KV (`-c` = 4096 × `-np`, 576 MiB mỗi slot ở f16, xem Mục 1), không phải độ trễ decode.
+
+**Dự đoán trước khi đo (Đăng ký trước) sai.** Dự đoán `-np 2` thắng và `-np 4` không hơn dựa trên laptop 4 GB VRAM đã gần hết sức tính. Trên L4 GPU còn dư sức tính nên `-np 4` thắng với knee 1,307 req/s. Dự đoán đó chưa được kiểm trên laptop A vì T4 không chạy ở đó.
+
+Knee chỉ đọc được trên lưới rate tự chọn (bước 0,22–0,44 req/s), nên knee thật có thể cao hơn giá trị báo cáo tối đa một bước lưới.
+
+
 
 ![Knee](../results/sweep.svg)
 
