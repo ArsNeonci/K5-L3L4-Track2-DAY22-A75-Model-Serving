@@ -7,11 +7,11 @@
 
 | Vai | Người | Máy (chip · RAM · GPU · OS) | Engine + phiên bản | Model dùng |
 |---|---|---|---|---|
-| **A · Bench** | _(tên)_ | _(điền)_ | _(vd llama.cpp b12977)_ | _(vd Qwen3-8B Q4_K_M + Q8_0)_ |
+| **A · Bench** | A | Ryzen 7 5800H · 15,4 GB · RTX 3050 Laptop 4 GB (backend Vulkan) · Windows 11 | llama.cpp b13043 (winget, Vulkan) | Qwen3-8B Q4_K_M + Q8_0 |
 | **B · Prompt + Review** | _(tên)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 | **C · KV + Report owner** | _(tên)_ | _(điền)_ | _(điền)_ | _(điền)_ |
 
-**Quyết định model (chốt tối hôm trước):** _(8B / 1.7B / 0.6B — lý do: thời gian 1 lượt prompt 3k token trên máy A = … s)_
+**Quyết định model (chốt tối hôm trước):** **Qwen3-8B** — 1 lượt prompt 3k token không cache trên máy A (8B Q4_K_M) = 10,1 s (< 60 s nên không cần hạ xuống 1.7B)
 
 ## 1 · Quyền sở hữu file (chống conflict)
 
@@ -79,7 +79,7 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 ### A · Bench
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
 |---|---|---|---|
-| P0 chuẩn bị | TODO | | |
+| P0 chuẩn bị | DONE | 17:45 | 41 test qua · smoke 0.6B chạy đủ · Qwen3-8B Q4_K_M + Q8_0 đã kiểm SHA-256 · 1 lượt 3k token không cache (8B Q4_K_M) = 10,1 s · còn thiếu base `.kld` từ GV |
 | T3 quant + gate | TODO | | bản qua gate: … · tg t/s: … |
 | T4 sweep | TODO | | knee theo -np: … |
 | Mục 4 REPORT | TODO | | |
