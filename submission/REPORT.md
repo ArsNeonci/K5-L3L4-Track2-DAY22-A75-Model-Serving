@@ -5,9 +5,9 @@ Model: Qwen3-8B (Q4_K_M và Q8_0; base KLD BF16 do GV phát) · Ngày đo: 08/12
 
 | Phần | Người | Máy | Build llama.cpp |
 |---|---|---|---|
-| Mục 1 · KV | C | Apple M4 Pro, 24 GB, macOS (Darwin arm64) | b12977 |
+| Mục 1 · KV | Lê Đức Trúc Lâm | Apple M4 Pro, 24 GB, macOS (Darwin arm64) | b12977 |
 | Mục 2 · Thứ tự prompt | B | Windows, Intel Core (Family 6 Model 151), [điền RAM/GPU] | b12977 |
-| Mục 3 · Quant + gate, Mục 4 · Knee | A | AMD Ryzen 7 5800H, 15,4 GB RAM, RTX 3050 Laptop 4 GB, Windows 11, backend Vulkan | b13043 |
+| Mục 3 · Quant + gate, Mục 4 · Knee | Chu Quang Linh | AMD Ryzen 7 5800H, 15,4 GB RAM, RTX 3050 Laptop 4 GB, Windows 11, backend Vulkan | b13043 |
 
 Ba máy khác nhau: số của mỗi mục chỉ so sánh được trong cùng mục (cùng máy), không so chéo giữa các mục.
 
