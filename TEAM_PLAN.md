@@ -5,11 +5,11 @@
 
 ## 0 · Thành viên & vai
 
-| Vai | Người | Máy (chip · RAM · GPU · OS) | Engine + phiên bản | Model dùng |
-|---|---|---|---|---|
-| **A · Bench** | A | Ryzen 7 5800H · 15,4 GB · RTX 3050 Laptop 4 GB (backend Vulkan) · Windows 11 | llama.cpp b13043 (winget, Vulkan) | Qwen3-8B Q4_K_M + Q8_0 |
-| **B · Prompt + Review** | _(tên)_ | _(điền)_ | _(điền)_ | _(điền)_ |
-| **C · KV + Report owner** | _(tên)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| Vai                       | Người                              | Máy (chip · RAM · GPU · OS)                                                                   | Engine + phiên bản                | Model dùng             |
+|---------------------------|------------------------------------|-----------------------------------------------------------------------------------------------|-----------------------------------|------------------------|
+| **A · Bench**             | Chu Quang Linh (MSSV 2A202603809)  | Ryzen 7 5800H · 15,4 GB · RTX 3050 Laptop 4 GB (backend Vulkan) · Windows 11                  | llama.cpp b13043 (winget, Vulkan) | Qwen3-8B Q4_K_M + Q8_0 |
+| **B · Prompt + Review**   | Cấn Xuân Nghĩa (MSSV 2A202603805)  | Windows (build 26300), Intel Core i5-12450HX, 16 GB RAM, RTX 3050 Laptop 6 GB, backend Vulkan | llama.cpp b12977                  | Qwen3-8B Q4_K_M + Q8_0 |
+| **C · KV + Report owner** | Lê Đức Trúc Lâm (MSSV 2A202603787) | Apple M4 Pro, 24 GB, macOS 27 Golden Gate (Darwin arm64)                                      | llama.cpp b12977                  | Qwen3-8B Q4_K_M + Q8_0 |
 
 **Quyết định model (chốt tối hôm trước):** **Qwen3-8B** — 1 lượt prompt 3k token không cache trên máy A (8B Q4_K_M) = 10,1 s (< 60 s nên không cần hạ xuống 1.7B)
 
@@ -88,11 +88,11 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
 |---|---|---|---|
 | P0 chuẩn bị (+ model dự phòng) | DONE | 17:07 | 41 test qua · smoke Qwen3-0.6B đủ 4 bước · Qwen3-8B Q4_K_M và Q8_0 đã kiểm SHA-256 |
-| T2 prompt order | TODO | | TTFT trung vị A / B / B·256: … ms |
-| Mục 2 REPORT | TODO | | |
-| Mục 3 REPORT (chờ T3) | TODO | | |
-| Giới hạn | TODO | | |
-| R1 review chéo số | TODO | | |
+| T2 prompt order | DONE | 19:56 | Qwen3-8B · 20 lượt/biến thể · TTFT A / B / B·256: 293 / 5003 / 5188 ms · có trim demo |
+| Mục 2 REPORT | DONE | 19:56 | Đối chiếu TTFT, `prompt_n`, `cache_n` và dự đoán trước đo |
+| Mục 3 REPORT (chờ T3) | BLOCKED (chờ A) | | Cần `results/quant.json` chính thức |
+| Giới hạn | DONE | 19:56 | Phạm vi phép đo prompt, khác biệt máy và bộ câu hỏi tiếng Việt |
+| R1 review chéo số | BLOCKED (chờ A) | 22:53 | Đã đối chiếu Mục 1 và 2 với JSON. Cần `quant.json` và `sweep.json`. Mốc P1 trong REPORT cần làm rõ vì `kv.json` ghi 17:28, trước commit đăng ký 19:41. |
 
 ### C · KV + Report owner
 | Việc | Trạng thái | Giờ | Số chính / ghi chú |
