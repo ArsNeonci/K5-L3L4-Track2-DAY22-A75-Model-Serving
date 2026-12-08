@@ -76,10 +76,25 @@ Hai bản GGUF đã được kiểm SHA-256 trên máy B. Q4_K_M chiếm 4,68 Gi
 
 | Bản quant | Kích thước (GiB) | pp512 (token/s, trung bình ± SD) | tg128 (token/s, trung bình ± SD) | Mean KLD so với BF16 | Trùng token đầu (%) | Điểm tiếng Việt | Gate |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Qwen3-8B-Q4_K_M | 4,68 | — | — | — | — | — | Chưa xác định |
-| Qwen3-8B-Q8_0 | 8,11 | — | — | — | — | — | Chưa xác định |
+| Qwen3-8B-Q4_K_M | 4,68 | 315,7 ± 8,3 | 5,52 ± 0,40 | 0,0608 | 83,92 | 17/30 | **trượt** (cửa 1 và cửa 3) |
+| Qwen3-8B-Q8_0 | 8,11 | 252,2 ± 37,3 | 3,00 ± 0,34 | 0,0078 | 92,01 | 19/30 | **qua** |
 
-Trạng thái hiện tại là chờ `results/quant.json` và biểu đồ từ máy A. Khi có kết quả, đối chiếu `pp512` và `tg128` để xác định pha nào thay đổi tốc độ, rồi kiểm tra từng bản theo cả ba ngưỡng gate đã đăng ký.
+Số tốc độ lặp 5 lần mỗi bản. Đo trên máy A (Ryzen 7 5800H, 15,4 GB RAM, RTX 3050 Laptop 4 GB), llama.cpp b13043, backend Vulkan, **chỉ dùng RTX 3050 (`GGML_VK_VISIBLE_DEVICES=1`) với `-ngl 12`** cho cả hai bản (cấu hình mặc định chia model sang iGPU AMD và báo lỗi cấp phát Vulkan). Vì 8B không vừa 4 GB VRAM nên chỉ 12 lớp chạy trên GPU, phần còn lại chạy CPU: tg thấp hơn nhiều so với máy GV (12,8 t/s).
+
+**Cách tính KLD.** Base logits do nhóm tự tính từ `Qwen3-8B-BF16.gguf` (8 chunk × 512 token, `llama-perplexity` b13043) trên `data/logix/kld_text.txt`, rồi so từng bản quant với đúng base đó (cùng `-c 512`, cùng 8 chunk). PPL: BF16 8,172; Q8_0 8,220 (tỉ lệ 1,0059); Q4_K_M 8,357 (tỉ lệ 1,0226). Văn bản KLD trên máy A có xuống dòng CRLF (Windows), bản trên GitHub là LF; cả base lẫn các bản quant đều dùng cùng file này nên so sánh nhất quán, nhưng base này không dùng lẫn được với base tính từ bản LF.
+
+**Gate** (ngưỡng đã đăng ký trước khi đo):
+- Cửa 1 (phân phối): Q8_0 qua (KLD 0,0078 ≤ 0,05; top-1 92,01 % ≥ 90 %). Q4_K_M **trượt** cả hai: KLD 0,0608 > 0,05 và top-1 83,92 % < 90 %.
+- Cửa 3 (30 task tiếng Việt, so với Q8_0 là bản lớn nhất đã đo): Q4_K_M tụt 2 câu = 6,67 điểm % > 5 nên **trượt**; Q8_0 là mốc so sánh (0 điểm).
+- Cửa 2 (context dài) không đo (tuỳ chọn trong lab).
+
+Kết luận gate: **chỉ Q8_0 đủ điều kiện ship**. Q4_K_M nhỏ hơn 42,3 % và decode nhanh hơn 1,84 lần (5,52 so với 3,00 t/s) nhưng trượt gate nên không khuyến nghị.
+
+**Quant tăng tốc pha nào.** Quant tăng tốc decode (tg): Q4_K_M nhanh hơn Q8_0 1,84 lần, do mỗi token sinh phải đọc ít byte trọng số hơn. Prefill (pp) lần này cũng chênh (315,7 so với 252,2 t/s, +25 %), không "gần như không đổi" như dự đoán ở phần Đăng ký trước; Q8_0 còn nhiễu lớn (SD 37,3). Với `-ngl 12`, phần trọng số chạy CPU chiếm nhiều nên băng thông bộ nhớ cũng ảnh hưởng prefill; kết luận "quant không tăng tốc prefill" chỉ đúng khi toàn bộ model nằm trên GPU, và không kiểm được ở máy này.
+
+**So với dự đoán trước khi đo (Đăng ký trước).** Đúng: Q8_0 qua gate. Sai: tg tăng 1,84 lần (dự đoán 1,4–1,7), pp không gần như không đổi (+25 %), và Q4_K_M không "sát ngưỡng" mà trượt rõ ở cả cửa 1 lẫn cửa 3.
+
+![Quant ladder](../results/quant.svg)
 
 ## 4 · Knee
 

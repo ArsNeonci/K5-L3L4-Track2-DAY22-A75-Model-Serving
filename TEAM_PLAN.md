@@ -90,7 +90,7 @@ Trạng thái: `TODO` · `DOING` · `BLOCKED (lý do)` · `DONE`. Cập nhật *
 | P0 chuẩn bị (+ model dự phòng) | DONE | 17:07 | 41 test qua · smoke Qwen3-0.6B đủ 4 bước · Qwen3-8B Q4_K_M và Q8_0 đã kiểm SHA-256 |
 | T2 prompt order | DONE | 19:56 | Qwen3-8B · 20 lượt/biến thể · TTFT A / B / B·256: 293 / 5003 / 5188 ms · có trim demo |
 | Mục 2 REPORT | DONE | 19:56 | Đối chiếu TTFT, `prompt_n`, `cache_n` và dự đoán trước đo |
-| Mục 3 REPORT (chờ T3) | BLOCKED (chờ A) | 23:40 | Đã viết cách đọc số đo và bảng kích thước GGUF (4,68 / 8,11 GiB). Cần `results/quant.json` để điền tốc độ, chất lượng và gate. |
+| Mục 3 REPORT | DONE (A điền hộ B) | 01:40 | Bảng tốc độ, KLD, gate và cấu hình `-ngl 12` đã điền từ `results/quant.json`. B chỉ cần đọc lại và đối chiếu ở R1; không viết lại. |
 | Giới hạn | DONE | 19:56 | Phạm vi phép đo prompt, khác biệt máy và bộ câu hỏi tiếng Việt |
 | R1 review chéo số | BLOCKED (chờ A) | 23:40 | Đã đối chiếu 5 config KV, 3 lần kiểm với server và 60 lượt T2. Cần `quant.json` để so tốc độ, chất lượng và gate, cùng `sweep.json` để so knee, goodput và ITL. Mốc P1 trong REPORT cần làm rõ vì `kv.json` ghi 17:28, trước commit đăng ký 19:41. |
 
