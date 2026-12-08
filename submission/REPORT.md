@@ -1,7 +1,7 @@
 # LAB 22 · Báo cáo: engine + quant nào cho Trợ lý Vận hành trên máy của chúng tôi?
 
 Nhóm: 3 người (A · bench, B · prompt + review, C · KV + report) · Engine + phiên bản: llama.cpp (llama-server, llama-bench, llama-perplexity); build ghi theo từng máy bên dưới
-Model: Qwen3-8B (Q4_K_M và Q8_0; base KLD BF16 do GV phát) · Ngày đo: 08/12/2026
+Model: Qwen3-8B (Q4_K_M và Q8_0; base KLD tự tính từ Qwen3-8B BF16 (8 chunk × 512 token, `llama-perplexity` b13043, máy A)) · Ngày đo: 08/12/2026
 
 | Phần                               | Người                              | Máy                                                                                           | Build llama.cpp |
 |------------------------------------|------------------------------------|-----------------------------------------------------------------------------------------------|-----------------|
