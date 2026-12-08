@@ -1,0 +1,231 @@
+{
+ "created": "2026-12-08T16:45:35+0700",
+ "engine": "llama.cpp version: 1.1.1-dev (build 12977, commit 1579b0254) built with Clang 22.1.8 for Windows x86_64",
+ "machine": {
+  "os": "Windows 10",
+  "arch": "AMD64",
+  "python": "3.11.18",
+  "chip": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel"
+ },
+ "model": "Qwen3-0.6B-Q4_K_M.gguf",
+ "n_predict": 8,
+ "runs": [
+  {
+   "variant": "A·reuse 0",
+   "layout": "A",
+   "cache_reuse": 0,
+   "argv": [
+    "llama-server.EXE",
+    "-m",
+    "models/Qwen3-0.6B-Q4_K_M.gguf",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "--port",
+    "8792",
+    "--host",
+    "127.0.0.1",
+    "--no-webui",
+    "--cache-reuse",
+    "0"
+   ],
+   "turns": [
+    {
+     "turn": 0,
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.7954040999993595,
+     "e2e_s": 0.8616763999998511,
+     "n_out": 8,
+     "itl_mean_s": 0.009351242856999826,
+     "prompt_n": 40,
+     "cache_n": 2992,
+     "prompt_ms": 788.479,
+     "predicted_per_second": 106.60331384015595
+    },
+    {
+     "turn": 1,
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.034222199999931036,
+     "e2e_s": 0.1002623999993375,
+     "n_out": 8,
+     "itl_mean_s": 0.009203357142853617,
+     "prompt_n": 50,
+     "cache_n": 2990,
+     "prompt_ms": 24.14,
+     "predicted_per_second": 108.87654954660692
+    }
+   ],
+   "ttft_median_s": 0.41481314999964525,
+   "ttft_mean_s": 0.41481314999964525,
+   "prompt_n_median": 45.0,
+   "cache_n_median": 2991.0
+  },
+  {
+   "variant": "B·reuse 0",
+   "layout": "B",
+   "cache_reuse": 0,
+   "argv": [
+    "llama-server.EXE",
+    "-m",
+    "models/Qwen3-0.6B-Q4_K_M.gguf",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "--port",
+    "8792",
+    "--host",
+    "127.0.0.1",
+    "--no-webui",
+    "--cache-reuse",
+    "0"
+   ],
+   "turns": [
+    {
+     "turn": 0,
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.7544641000004049,
+     "e2e_s": 0.8165324000001419,
+     "n_out": 8,
+     "itl_mean_s": 0.008701357142854249,
+     "prompt_n": 3016,
+     "cache_n": 16,
+     "prompt_ms": 486.352,
+     "predicted_per_second": 115.41442020741619
+    },
+    {
+     "turn": 1,
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.7605421999996906,
+     "e2e_s": 0.8197257000010723,
+     "n_out": 8,
+     "itl_mean_s": 0.008372485714322206,
+     "prompt_n": 3026,
+     "cache_n": 14,
+     "prompt_ms": 488.18,
+     "predicted_per_second": 119.38262130127056
+    }
+   ],
+   "ttft_median_s": 0.7575031500000478,
+   "ttft_mean_s": 0.7575031500000478,
+   "prompt_n_median": 3021.0,
+   "cache_n_median": 15.0
+  },
+  {
+   "variant": "B·reuse 256",
+   "layout": "B",
+   "cache_reuse": 256,
+   "argv": [
+    "llama-server.EXE",
+    "-m",
+    "models/Qwen3-0.6B-Q4_K_M.gguf",
+    "-c",
+    "8192",
+    "-np",
+    "1",
+    "--port",
+    "8792",
+    "--host",
+    "127.0.0.1",
+    "--no-webui",
+    "--cache-reuse",
+    "256"
+   ],
+   "turns": [
+    {
+     "turn": 0,
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.6421910000008211,
+     "e2e_s": 0.702591700000994,
+     "n_out": 8,
+     "itl_mean_s": 0.00845569999988324,
+     "prompt_n": 3016,
+     "cache_n": 16,
+     "prompt_ms": 483.482,
+     "predicted_per_second": 118.43930831443944
+    },
+    {
+     "turn": 1,
+     "ok": true,
+     "error": "",
+     "ttft_s": 0.7450590000007651,
+     "e2e_s": 0.8043194000001677,
+     "n_out": 8,
+     "itl_mean_s": 0.008338414285650029,
+     "prompt_n": 3026,
+     "cache_n": 14,
+     "prompt_ms": 487.797,
+     "predicted_per_second": 119.89175487274345
+    }
+   ],
+   "ttft_median_s": 0.6936250000007931,
+   "ttft_mean_s": 0.6936250000007931,
+   "prompt_n_median": 3021.0,
+   "cache_n_median": 15.0
+  }
+ ],
+ "trim_demo": [
+  {
+   "cache_reuse": 0,
+   "request": "old: có ghi chú ở đầu",
+   "ok": true,
+   "error": "",
+   "ttft_s": 21.241217400000096,
+   "e2e_s": 21.47541199999978,
+   "n_out": 4,
+   "itl_mean_s": 0.07525896666629706,
+   "prompt_n": 3052,
+   "cache_n": 0,
+   "prompt_ms": 21228.011,
+   "predicted_per_second": 13.107247871164493
+  },
+  {
+   "cache_reuse": 0,
+   "request": "new: bỏ ghi chú",
+   "ok": true,
+   "error": "",
+   "ttft_s": 0.6389042000009795,
+   "e2e_s": 0.6670463000009477,
+   "n_out": 4,
+   "itl_mean_s": 0.009205566666423692,
+   "prompt_n": 3000,
+   "cache_n": 3,
+   "prompt_ms": 476.524,
+   "predicted_per_second": 108.3775875149019
+  },
+  {
+   "cache_reuse": 256,
+   "request": "old: có ghi chú ở đầu",
+   "ok": true,
+   "error": "",
+   "ttft_s": 0.5123652000002039,
+   "e2e_s": 0.5408926000000065,
+   "n_out": 4,
+   "itl_mean_s": 0.009270699999736584,
+   "prompt_n": 3052,
+   "cache_n": 0,
+   "prompt_ms": 506.716,
+   "predicted_per_second": 107.30765103551883
+  },
+  {
+   "cache_reuse": 256,
+   "request": "new: bỏ ghi chú",
+   "ok": true,
+   "error": "",
+   "ttft_s": 0.3533370000004652,
+   "e2e_s": 0.37765439999930095,
+   "n_out": 4,
+   "itl_mean_s": 0.007833433333265324,
+   "prompt_n": 1,
+   "cache_n": 3002,
+   "prompt_ms": 69.307,
+   "predicted_per_second": 126.45955401930615
+  }
+ ]
+}

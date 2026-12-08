@@ -1,0 +1,25 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 400' width='760' height='400' font-family='ui-sans-serif,-apple-system,Segoe UI,Helvetica,Arial,sans-serif' font-size='13'>
+<rect width='760' height='400' rx='12' fill='#ffffff' stroke='#d8dee4'/>
+<text x='70' y='28' font-size='15' font-weight='700' fill='#1f2328'>TTFT theo lượt: cùng token, khác thứ tự</text>
+<line x1='70' x2='590' y1='348.0' y2='348.0' stroke='#d8dee4'/><text x='62' y='352.0' text-anchor='end' fill='#57606a'>0</text>
+<line x1='70' x2='590' y1='277.7' y2='277.7' stroke='#d8dee4'/><text x='62' y='281.7' text-anchor='end' fill='#57606a'>200</text>
+<line x1='70' x2='590' y1='207.4' y2='207.4' stroke='#d8dee4'/><text x='62' y='211.4' text-anchor='end' fill='#57606a'>400</text>
+<line x1='70' x2='590' y1='137.1' y2='137.1' stroke='#d8dee4'/><text x='62' y='141.1' text-anchor='end' fill='#57606a'>600</text>
+<line x1='70' x2='590' y1='66.8' y2='66.8' stroke='#d8dee4'/><text x='62' y='70.8' text-anchor='end' fill='#57606a'>800</text>
+<text x='70.0' y='366' text-anchor='middle' fill='#57606a'>1</text>
+<text x='590.0' y='366' text-anchor='middle' fill='#57606a'>2</text>
+<text x='330.0' y='388' text-anchor='middle' fill='#57606a'>lượt</text>
+<text transform='translate(18 197.0) rotate(-90)' text-anchor='middle' fill='#57606a'>TTFT (ms)</text>
+<path d='M70.0,68.4 L590.0,336.0' fill='none' stroke='#2563eb' stroke-width='2.4' stroke-linejoin='round'/>
+<circle cx='70.0' cy='68.4' r='3.4' fill='#2563eb'/>
+<circle cx='590.0' cy='336.0' r='3.4' fill='#2563eb'/>
+<line x1='606' x2='628' y1='56' y2='56' stroke='#2563eb' stroke-width='3'/><text x='634' y='60' fill='#1f2328'>A·reuse 0</text>
+<path d='M70.0,82.8 L590.0,80.6' fill='none' stroke='#d97706' stroke-width='2.4' stroke-linejoin='round'/>
+<circle cx='70.0' cy='82.8' r='3.4' fill='#d97706'/>
+<circle cx='590.0' cy='80.6' r='3.4' fill='#d97706'/>
+<line x1='606' x2='628' y1='78' y2='78' stroke='#d97706' stroke-width='3'/><text x='634' y='82' fill='#1f2328'>B·reuse 0</text>
+<path d='M70.0,122.2 L590.0,86.1' fill='none' stroke='#0f766e' stroke-width='2.4' stroke-linejoin='round'/>
+<circle cx='70.0' cy='122.2' r='3.4' fill='#0f766e'/>
+<circle cx='590.0' cy='86.1' r='3.4' fill='#0f766e'/>
+<line x1='606' x2='628' y1='100' y2='100' stroke='#0f766e' stroke-width='3'/><text x='634' y='104' fill='#1f2328'>B·reuse 256</text>
+</svg>
